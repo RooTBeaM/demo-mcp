@@ -1,0 +1,13 @@
+[project]
+name = "demo-mcp-client"
+version = "0.1.0"
+description = "Python REPL client: connects to one of the demo MCP servers and chats with Gemini in a loop."
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2.0",
+    "google-genai>=0.8.0",
+    "python-dotenv>=1.0",
+]
+
+[tool.uv]
+package = false

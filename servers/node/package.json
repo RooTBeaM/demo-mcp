@@ -1,0 +1,21 @@
+{
+  "name": "demo-mcp-server-node",
+  "version": "0.1.0",
+  "description": "Node MCP server: Tavily search + Yahoo Finance ticks, bearer-auth Streamable HTTP.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "undici": "^6.19.8",
+    "yahoo-finance2": "^2.13.2",
+    "zod": "^3.23.8"
+  }
+}
