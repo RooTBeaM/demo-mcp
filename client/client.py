@@ -14,6 +14,7 @@ import asyncio
 import json
 import os
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -33,7 +34,11 @@ SERVERS = {
     "rust": "http://localhost:8003/mcp",
 }
 
-SYSTEM_PROMPT = "You are a helpful assistant with web search and stock data tools."
+def system_prompt() -> str:
+    return (
+        "You are a helpful assistant with web search and stock data tools. "
+        f"Today's date is {date.today().isoformat()}."
+    )
 
 # Fields Gemini's FunctionDeclaration schema doesn't accept — strip them recursively
 # from the MCP-provided JSON Schema before declaring the tool.
@@ -115,7 +120,7 @@ async def chat_loop(server_name: str) -> None:
 
             history: list[gtypes.Content] = []
             config = gtypes.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
+                system_instruction=system_prompt(),
                 tools=gemini_tools,
             )
 

@@ -14,7 +14,7 @@ use axum::{
 };
 use reqwest::Client as HttpClient;
 use rmcp::{
-    handler::server::{router::tool::ToolRouter, tool::Parameters},
+    handler::server::{router::tool::ToolRouter, wrapper::Parameters},
     model::{
         CallToolResult, Content, Implementation, ProtocolVersion, ServerCapabilities, ServerInfo,
     },
@@ -164,6 +164,7 @@ impl ServerHandler for DemoServer {
             server_info: Implementation {
                 name: "demo-mcp-rust".into(),
                 version: env!("CARGO_PKG_VERSION").into(),
+                ..Implementation::default()
             },
             instructions: Some("Tavily web search + Yahoo Finance ticks.".into()),
         }
